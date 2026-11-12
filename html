@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="nl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIORETTI SCHAAKTOERNOOI — Word jij de nieuwe kampioen?</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (Klassiek/Poster) & Inter (Modern/Strak) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome voor schaakiconen en UI -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        poster: {
+                            bg: '#0c0c0e',
+                            paper: '#f4f1ea',
+                            gold: '#d4af37',
+                            goldLight: '#f3e5ab',
+                            crimson: '#b91c1c',
+                            darkSquare: '#27272a',
+                            lightSquare: '#e4e4e7'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtiele papiertextuur en typografische details */
+        .poster-grain {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa8020 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Print-stijl voor als iemand de poster daadwerkelijk wil uitprinten */
+        @media print {
+            body {
+                background-color: #0c0c0e !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-poster-bg text-stone-100 font-sans antialiased selection:bg-poster-gold selection:text-black poster-grain min-h-screen flex flex-col justify-between">
+
+    <!-- Top Navigatie / Poster Header -->
+    <header class="w-full border-b border-stone-800/80 py-4 px-6 md:px-12 flex flex-wrap justify-between items-center gap-4 bg-poster-bg/90 backdrop-blur-md sticky top-0 z-40">
+        <div class="flex items-center gap-3.5">
+            <!-- Fioretti College Lisse Logo -->
+            <div class="bg-white px-3 py-1.5 rounded-xl shadow-md flex items-center border border-stone-300">
+                <img 
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7IbEBGxB2AUS_SmR7jH8GGyo_BDc4r4UgC-I9xVGjOV8uezwTERmd6gM&s=10" 
+                    alt="Fioretti College Lisse Logo" 
+                    onerror="this.onerror=null; this.src='https://placehold.co/180x50/ffffff/102d69?text=Fioretti+College+Lisse';"
+                    class="h-8 sm:h-9 w-auto object-contain rounded"
+                >
+            </div>
+            <div class="hidden sm:block border-l border-stone-700 pl-3.5">
+                <span class="text-[11px] tracking-[0.2em] uppercase text-poster-gold font-semibold block">Schaaktoernooi 2026</span>
+            </div>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.15em] text-stone-400 font-semibold">
+            <a href="#poster-hero" class="hover:text-poster-gold transition-colors">De Poster</a>
+            <a href="#puzzel-sectie" class="hover:text-poster-gold transition-colors">Dagpuzzel</a>
+            <a href="#programma" class="hover:text-poster-gold transition-colors">Info & Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-3 no-print">
+            <button onclick="window.print()" title="Print als poster" class="p-2.5 rounded-lg border border-stone-700 hover:border-poster-gold text-stone-300 hover:text-poster-gold transition-all text-xs flex items-center gap-2">
+                <i class="fa-solid fa-print"></i>
+                <span class="hidden sm:inline">Print Poster</span>
+            </button>
+            <button onclick="openModal()" class="px-4 py-2.5 rounded-lg bg-poster-gold hover:bg-amber-400 text-stone-950 font-bold text-xs uppercase tracking-wider transition-all shadow-lg shadow-poster-gold/20">
+                Inschrijven
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT: De Poster Layout -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-8 py-8 md:py-14">
+        
+        <!-- DE POSTER KAART (Centraal Design Element) -->
+        <section id="poster-hero" class="relative rounded-2xl border-2 border-stone-800 bg-gradient-to-b from-stone-900 via-poster-bg to-stone-950 p-6 sm:p-10 md:p-16 shadow-2xl overflow-hidden">
+            
+            <!-- Decoratieve hoeklijnen voor echt poster-gevo

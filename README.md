@@ -32,7 +32,7 @@ Instagram – hier presenteren en verkopen wij onze posters.
 💻 De website ontwikkelen
 🧪 De functies testen
 
-# [Productnaam]
+# [Posterdesigned4you]
 
 ## Klantwens
 [Wie is de klant en wat wil die kunnen doen?]

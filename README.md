@@ -39,7 +39,7 @@ Instagram – hier presenteren en verkopen wij onze posters.
 
 ## Hoofdissues
 - [D) Klantvraag en ontwerp]([https://github.com/TEAM/REPO/issues/NUMMER-D](https://github.com/RezanFares/Posterdesigned4you/issues/6))
-- [E) Bouw en eerste tests](https://github.com/TEAM/REPO/issues/NUMMER-E)
+- [E) Bouw en eerste tests](https://github.com/RezanFares/Posterdesigned4you/issues/7) 
 - [I) Verbetering en hertests](https://github.com/TEAM/REPO/issues/NUMMER-I)
 - [M) Uitleg en samenwerking](https://github.com/TEAM/REPO/issues/NUMMER-M)
 

@@ -32,10 +32,10 @@ Instagram – hier presenteren en verkopen wij onze posters.
 💻 De website ontwikkelen
 🧪 De functies testen
 
-# [Posterdesigned4you]
+# Posterdesigned4you
 
 ## Klantwens
-De klant is de studiecentrumbegeleider, die de rust in het studiecentrum wil bewaren zonder steeds zelf streng op te treden, zodat leerlinge ongestoord en zonder onderling gedoe huiswerk kunnen maken.  
+De klant is de studiecentrumbegeleider, die de rust in het studiecentrum wil bewaren zonder steeds zelf streng op te treden, zodat leerlinge ongestoord en zonder onderling gedoe huiswerk kunnen maken.
 
 ## Hoofdissues
 - [D) Klantvraag en ontwerp](https://github.com/RezanFares/Posterdesigned4you/issues/6)  
@@ -45,9 +45,9 @@ De klant is de studiecentrumbegeleider, die de rust in het studiecentrum wil bew
 
 ## Zo gebruik je het
 1. Hang de poster duidelijk zichtbaar op bij de ingang en aan de muur van het studiecentrum.
-2. Bij binnenkomst zie je in één oogopslag de drie basisregels (oortjes in, telefoon op stil en zachtjes overleggen), zodat iedereen direct weet wat er nodig is om rustig te kunnen werken. 
+2. Bij binnenkomst zie je in één oogopslag de drie basisregels (oortjes in, telefoon op stil en zachtjes overleggen), zodat iedereen direct weet wat er nodig is om rustig te kunnen werken.
 
 ## Code en demo
-- [Broncode](https://github.com/RezanFares/Posterdesigned4you) 
-- [Open de demo](https://www.canva.com/design/DAXcwD3VFuo/BzHFgWFTXb4you4ftl3Grg/edit?ui=e30) 
+- [Broncode](https://github.com/RezanFares/Posterdesigned4you)
+- [Open de demo](https://www.canva.com/design/DAXcwD3VFuo/BzHFgWFTXb4you4ftl3Grg/edit?ui=e30)
 

@@ -35,7 +35,7 @@ Instagram – hier presenteren en verkopen wij onze posters.
 # Posterdesigned4you
 
 ## Klantwens
-De klant is de studiecentrumbegeleider, die de rust in het studiecentrum wil bewaren zonder steeds zelf streng op te treden, zodat leerlinge ongestoord en zonder onderling gedoe huiswerk kunnen maken.
+De klant is de studiecentrumbegeleider, die de rust in het studiecentrum wil bewaren zonder steeds zelf streng op te treden, zodat leerlingen ongestoord en zonder onderling gedoe huiswerk kunnen maken.
 
 ## Hoofdissues
 - [D) Klantvraag en ontwerp](https://github.com/RezanFares/Posterdesigned4you/issues/6)  

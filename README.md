@@ -35,7 +35,7 @@ Instagram – hier presenteren en verkopen wij onze posters.
 # [Posterdesigned4you]
 
 ## Klantwens
-[Wie is de klant en wat wil die kunnen doen?]
+[De klant is de studiecentrumbegeleider, die de rust in het studiecentrum wil bewaren zonder steeds zelf streng op te treden, zodat leerlinge ongestoord en zonder onderling gedoe huiswerk kunnen maken] 
 
 ## Hoofdissues
 - [D) Klantvraag en ontwerp](https://github.com/RezanFares/Posterdesigned4you/issues/6)  
@@ -44,10 +44,10 @@ Instagram – hier presenteren en verkopen wij onze posters.
 - [M) Uitleg en samenwerking](https://github.com/RezanFares/Posterdesigned4you/issues/9) 
 
 ## Zo gebruik je het
-1. [Waar begin je?]
-2. [Wat doe je en wat zie je daarna?]
+1. [Hang de poster duidelijk zichtbaar op bij de ingang en aan de muur van het studiecentrum] 
+2. [Bij binnenkomst zie je in één oogopslag de drie basisregels (oortjes in, telefoon op stil en zachtjes overleggen), zodat iedereen direct weet wat er nodig is om rustig te kunnen werken] 
 
 ## Code en demo
-- [Broncode](https://github.com/TEAM/REPO)
-- [Open de demo](https://JULLIE-DEMO)
+- [Broncode](https://github.com/RezanFares/Posterdesigned4you) 
+- [Open de demo](https://www.canva.com/design/DAXcwD3VFuo/BzHFgWFTXb4you4ftl3Grg/edit?ui=e30) 
 

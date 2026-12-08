@@ -50,5 +50,5 @@ De klant is iemand die iets wil promoten (bijvoorbeeld een leerling voor een sch
 
 ## Code en demo
 - [Broncode](https://github.com/RezanFares/Posterdesigned4you)
-- [Open de demo](https://www.canva.com/design/DAXcwD3VFuo/BzHFgWFTXb4you4ftl3Grg/edit?ui=e30)
+- [Open de demo] file:///media/fuse/drivefs-98459737152cf0dd63e2955dd62d540e/root/index%20(1).html 
 

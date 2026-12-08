@@ -35,7 +35,7 @@ Instagram – hier presenteren en verkopen wij onze posters.
 # Posterdesigned4you
 
 ## Klantwens
-De klant is de studiecentrumbegeleider, die de rust in het studiecentrum wil bewaren zonder steeds zelf streng op te treden, zodat leerlingen ongestoord en zonder onderling gedoe huiswerk kunnen maken.
+De klant is iemand die iets wil promoten (bijvoorbeeld een leerling voor een schoolfeest, een docent, of een kleine ondernemer). De klant wil via onze app op een makkelijke en snelle manier een mooie poster kunnen ontwerpen, downloaden en/of uitprinten, zonder dat daar veel technische kennis voor nodig is.
 
 ## Hoofdissues
 - [D) Klantvraag en ontwerp](https://github.com/RezanFares/Posterdesigned4you/issues/6)  
@@ -44,8 +44,9 @@ De klant is de studiecentrumbegeleider, die de rust in het studiecentrum wil bew
 - [M) Uitleg en samenwerking](https://github.com/RezanFares/Posterdesigned4you/issues/9) 
 
 ## Zo gebruik je het
-1. Hang de poster duidelijk zichtbaar op bij de ingang en aan de muur van het studiecentrum.
-2. Bij binnenkomst zie je in één oogopslag de drie basisregels (oortjes in, telefoon op stil en zachtjes overleggen), zodat iedereen direct weet wat er nodig is om rustig te kunnen werken.
+1. Ga naar de startpagina van de app en klik op "Nieuwe poster maken". Je kunt direct een achtergrondkleur kiezen of starten met een kant-en-klaar sjabloon.
+
+2. Gebruik de knoppen om je eigen tekst, vormen of afbeeldingen toe te voegen. Je ziet het voorbeeld van je poster direct op het scherm veranderen. Als je tevreden bent met het ontwerp, klik je op "Downloaden" om de poster op te slaan.
 
 ## Code en demo
 - [Broncode](https://github.com/RezanFares/Posterdesigned4you)

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Posterdesigned4you</title>
+<meta name="claude:search" content="Posterdesigned4you is een poster-editor. Je kiest een achtergrondkleur of sjabloon, voegt tekst, vormen en afbeeldingen toe en sleept ze op de poster. Lijkt op een simpele Canva-achtige tool voor schoolfeesten en kleine ondernemers.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 :root{--bg:#f4f1ec;--fg:#1c1b1a;--card:#fff;--line:#d8d3ca;--accent:#e4572e}
@@ -27,7 +28,9 @@ input[type=color]{padding:2px;height:38px;width:60px}
 /* editor */
 #editor{display:flex;flex-wrap:wrap;gap:18px;padding:16px;justify-content:center;align-items:flex-start}
 .panel{flex:1 1 250px;max-width:320px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
-.panel h3{margin:6px 0 0;font-size:.95rem}
+.panel h3{margin:12px 0 2px;font-size:1.2rem;padding-bottom:4px;border-bottom:2px solid var(--accent)}
+.panel h4{margin:6px 0 0;font-size:1.05rem}
+.panel .hintline{margin:0;font-size:.9rem;opacity:.8}
 .panel label{display:flex;flex-direction:column;gap:4px;font-size:.85rem}
 .wrap{flex:1 1 320px;max-width:480px}
 #c{width:100%;height:auto;display:block;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.3);touch-action:none;cursor:grab;background:#fff}
@@ -50,18 +53,18 @@ input[type=color]{padding:2px;height:38px;width:60px}
 <section id="editor" class="hidden">
   <div class="panel">
     <button class="alt" id="back">← Terug naar start</button>
-    <h3>Achtergrond</h3>
+    <h3>1. Achtergrond</h3>
     <input type="color" id="bg" value="#264653">
-    <h3>Tekst toevoegen</h3>
+    <h3>2. Tekst toevoegen</h3>
     <input type="text" id="newText" placeholder="Typ je tekst" maxlength="40">
     <button id="addText">Tekst toevoegen</button>
-    <h3>Vormen</h3>
+    <h3>3. Vormen toevoegen</h3>
     <div class="row" style="justify-content:flex-start">
       <button class="alt" data-shape="rect">Rechthoek</button>
       <button class="alt" data-shape="circle">Cirkel</button>
       <button class="alt" data-shape="star">Ster</button>
     </div>
-    <h3>Afbeelding</h3>
+    <h3>4. Afbeelding toevoegen</h3>
     <input type="file" id="file" accept="image/*">
     <button class="alt" id="rnd">🎲 Verras me</button>
   </div>
@@ -70,9 +73,10 @@ input[type=color]{padding:2px;height:38px;width:60px}
 
   <div class="panel">
     <div id="props" class="hidden" style="display:flex;flex-direction:column;gap:10px">
-      <h3>Geselecteerd onderdeel</h3>
-      <label id="pText">Tekst <input type="text" id="oText"></label>
-      <label id="pFont">Lettertype
+      <h3>5. Aanpassen</h3>
+      <p class="hintline">✋ Verplaatsen: sleep het onderdeel op de poster.</p>
+      <label id="pText"><h4>✏️ Tekst veranderen</h4><input type="text" id="oText"></label>
+      <label id="pFont"><h4>🔤 Lettertype</h4>
         <select id="oFont">
           <option value="system-ui, sans-serif">Modern</option>
           <option value="Georgia, serif">Klassiek</option>
@@ -81,15 +85,15 @@ input[type=color]{padding:2px;height:38px;width:60px}
           <option value="'Comic Sans MS', cursive">Speels</option>
         </select>
       </label>
-      <label id="pColor">Kleur <input type="color" id="oColor"></label>
-      <label>Grootte <input type="range" id="oSize" min="0.2" max="3" step="0.05"></label>
+      <label id="pColor"><h4>🎨 Kleur</h4><input type="color" id="oColor"></label>
+      <label><h4>🔍 Grootte</h4><input type="range" id="oSize" min="0.2" max="3" step="0.05"></label>
       <div class="row" style="justify-content:flex-start">
-        <button class="alt" id="front">Naar voren</button>
-        <button class="alt" id="del">Verwijderen</button>
+        <h4 style="width:100%;margin:0">📚 Volgorde</h4><button class="alt" id="front">Naar voren halen</button><h3 style="width:100%;margin:12px 0 2px">🗑 Verwijderen</h3>
+        <button id="del" style="background:#c1121f">Dit onderdeel verwijderen</button>
       </div>
     </div>
     <p id="hint" style="margin:0;font-size:.9rem;opacity:.75">Klik op een onderdeel van de poster om het te selecteren. Sleep om het te verplaatsen.</p>
-    <h3>Klaar?</h3>
+    <h3>6. Klaar? Opslaan of printen</h3>
     <button id="dl">⬇ Downloaden</button>
     <button class="alt" id="print">🖨 Uitprinten</button>
   </div>

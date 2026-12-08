@@ -1,1 +1,209 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Posterdesigned4you</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f4f1ec;--fg:#1c1b1a;--card:#fff;--line:#d8d3ca;--accent:#e4572e}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1918;--fg:#f1eee8;--card:#262422;--line:#3b3835;--accent:#ff7a50}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.hidden{display:none!important}
+button{padding:10px 14px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+button.alt{background:transparent;color:var(--fg);border:1px solid var(--line)}
+input,select{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;max-width:100%}
+input[type=color]{padding:2px;height:38px;width:60px}
+/* startpagina */
+#start{max-width:760px;margin:0 auto;padding:48px 20px;text-align:center}
+#start h1{font-size:2.4rem;margin:0 0 8px}
+#start p{opacity:.75;margin:0 0 28px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+#start .big{font-size:1.2rem;padding:16px 28px}
+.tpls{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:14px}
+.tpl{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;cursor:pointer}
+.tpl canvas{width:100%;border-radius:4px;display:block}
+.tpl span{display:block;margin-top:6px;font-size:.9rem}
+/* editor */
+#editor{display:flex;flex-wrap:wrap;gap:18px;padding:16px;justify-content:center;align-items:flex-start}
+.panel{flex:1 1 250px;max-width:320px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.panel h3{margin:6px 0 0;font-size:.95rem}
+.panel label{display:flex;flex-direction:column;gap:4px;font-size:.85rem}
+.wrap{flex:1 1 320px;max-width:480px}
+#c{width:100%;height:auto;display:block;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.3);touch-action:none;cursor:grab;background:#fff}
+@media print{.panel,#start,.nonprint{display:none!important}body{background:#fff}#editor{padding:0}.wrap{max-width:none;flex:none;width:100%}#c{box-shadow:none}}
+</style>
+</head>
+<body>
 
+<section id="start">
+  <h1>Posterdesigned4you</h1>
+  <p>Maak snel en makkelijk een mooie poster. Ontwerp, download en print hem uit. Je hebt geen ervaring nodig.</p>
+  <div class="row" style="margin-bottom:26px">
+    <label>Achtergrondkleur <input type="color" id="startColor" value="#264653"></label>
+    <button class="big" id="newBtn">Nieuwe poster maken</button>
+  </div>
+  <h3>Of begin met een sjabloon</h3>
+  <div class="tpls" id="tpls"></div>
+</section>
+
+<section id="editor" class="hidden">
+  <div class="panel">
+    <button class="alt" id="back">← Terug naar start</button>
+    <h3>Achtergrond</h3>
+    <input type="color" id="bg" value="#264653">
+    <h3>Tekst toevoegen</h3>
+    <input type="text" id="newText" placeholder="Typ je tekst" maxlength="40">
+    <button id="addText">Tekst toevoegen</button>
+    <h3>Vormen</h3>
+    <div class="row" style="justify-content:flex-start">
+      <button class="alt" data-shape="rect">Rechthoek</button>
+      <button class="alt" data-shape="circle">Cirkel</button>
+      <button class="alt" data-shape="star">Ster</button>
+    </div>
+    <h3>Afbeelding</h3>
+    <input type="file" id="file" accept="image/*">
+    <button class="alt" id="rnd">🎲 Verras me</button>
+  </div>
+
+  <div class="wrap"><canvas id="c" width="600" height="850"></canvas></div>
+
+  <div class="panel">
+    <div id="props" class="hidden" style="display:flex;flex-direction:column;gap:10px">
+      <h3>Geselecteerd onderdeel</h3>
+      <label id="pText">Tekst <input type="text" id="oText"></label>
+      <label id="pFont">Lettertype
+        <select id="oFont">
+          <option value="system-ui, sans-serif">Modern</option>
+          <option value="Georgia, serif">Klassiek</option>
+          <option value="Impact, 'Arial Black', sans-serif">Stoer</option>
+          <option value="'Courier New', monospace">Computer</option>
+          <option value="'Comic Sans MS', cursive">Speels</option>
+        </select>
+      </label>
+      <label id="pColor">Kleur <input type="color" id="oColor"></label>
+      <label>Grootte <input type="range" id="oSize" min="0.2" max="3" step="0.05"></label>
+      <div class="row" style="justify-content:flex-start">
+        <button class="alt" id="front">Naar voren</button>
+        <button class="alt" id="del">Verwijderen</button>
+      </div>
+    </div>
+    <p id="hint" style="margin:0;font-size:.9rem;opacity:.75">Klik op een onderdeel van de poster om het te selecteren. Sleep om het te verplaatsen.</p>
+    <h3>Klaar?</h3>
+    <button id="dl">⬇ Downloaden</button>
+    <button class="alt" id="print">🖨 Uitprinten</button>
+  </div>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+const c=$('c'),ctx=c.getContext('2d'),W=600,H=850;
+let bg='#264653',objs=[],sel=null;
+const R=(a,b)=>a+Math.random()*(b-a);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const F={m:'system-ui, sans-serif',k:'Georgia, serif',s:"Impact, 'Arial Black', sans-serif",c:"'Courier New', monospace"};
+
+/* ---- object helpers ---- */
+const text=(t,x,y,size,color,font=F.m)=>({type:'text',text:t,x,y,size,color,font,s:1});
+const shape=(type,x,y,color,s=1)=>({type,x,y,color,s});
+const base={rect:[220,140],circle:[90,90],star:[100,100]};
+
+function drawStar(cx,cy,r){ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;ctx.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}ctx.closePath();ctx.fill()}
+
+function drawObj(o){
+  ctx.fillStyle=o.color;
+  if(o.type==='text'){ctx.font=`800 ${o.size*o.s}px ${o.font}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(o.text,o.x,o.y)}
+  else if(o.type==='rect'){const[w,h]=base.rect;ctx.fillRect(o.x-w*o.s/2,o.y-h*o.s/2,w*o.s,h*o.s)}
+  else if(o.type==='circle'){ctx.beginPath();ctx.arc(o.x,o.y,base.circle[0]*o.s,0,7);ctx.fill()}
+  else if(o.type==='star'){drawStar(o.x,o.y,base.star[0]*o.s)}
+  else if(o.type==='img'){ctx.drawImage(o.img,o.x-o.w*o.s/2,o.y-o.h*o.s/2,o.w*o.s,o.h*o.s)}
+}
+function bounds(o){
+  if(o.type==='text'){ctx.font=`800 ${o.size*o.s}px ${o.font}`;return[ctx.measureText(o.text).width,o.size*o.s*1.2]}
+  if(o.type==='rect')return[base.rect[0]*o.s,base.rect[1]*o.s];
+  if(o.type==='circle'||o.type==='star')return[base[o.type][0]*o.s*2,base[o.type][0]*o.s*2];
+  return[o.w*o.s,o.h*o.s];
+}
+function render(ui){
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  objs.forEach(drawObj);
+  if(ui&&sel){const[w,h]=bounds(sel);ctx.save();ctx.strokeStyle='#00a0ff';ctx.lineWidth=2;ctx.setLineDash([8,6]);ctx.strokeRect(sel.x-w/2-6,sel.y-h/2-6,w+12,h+12);ctx.restore()}
+}
+const draw=()=>render(true);
+
+/* ---- selecteren en slepen ---- */
+function pos(e){const r=c.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]}
+function hit(px,py){for(let i=objs.length-1;i>=0;i--){const o=objs[i],[w,h]=bounds(o);if(Math.abs(px-o.x)<=w/2&&Math.abs(py-o.y)<=h/2)return o}return null}
+let drag=null;
+c.addEventListener('pointerdown',e=>{const[px,py]=pos(e);sel=hit(px,py);drag=sel?[px-sel.x,py-sel.y]:null;if(sel)c.setPointerCapture(e.pointerId);showProps();draw()});
+c.addEventListener('pointermove',e=>{if(!drag||!sel)return;const[px,py]=pos(e);sel.x=px-drag[0];sel.y=py-drag[1];draw()});
+c.addEventListener('pointerup',()=>{drag=null});
+
+/* ---- eigenschappen-paneel ---- */
+function showProps(){
+  const p=$('props');
+  p.classList.toggle('hidden',!sel);$('hint').classList.toggle('hidden',!!sel);
+  if(!sel)return;
+  const t=sel.type==='text',img=sel.type==='img';
+  $('pText').classList.toggle('hidden',!t);$('pFont').classList.toggle('hidden',!t);$('pColor').classList.toggle('hidden',img);
+  if(t){$('oText').value=sel.text;$('oFont').value=sel.font}
+  if(!img)$('oColor').value=sel.color;
+  $('oSize').value=sel.s;
+}
+$('oText').oninput=e=>{sel.text=e.target.value;draw()};
+$('oFont').onchange=e=>{sel.font=e.target.value;draw()};
+$('oColor').oninput=e=>{sel.color=e.target.value;draw()};
+$('oSize').oninput=e=>{sel.s=+e.target.value;draw()};
+$('front').onclick=()=>{if(!sel)return;objs=objs.filter(o=>o!==sel);objs.push(sel);draw()};
+$('del').onclick=()=>{objs=objs.filter(o=>o!==sel);sel=null;showProps();draw()};
+
+/* ---- toevoegen ---- */
+function add(o){objs.push(o);sel=o;showProps();draw()}
+$('addText').onclick=()=>{const t=$('newText').value.trim();if(!t)return;add(text(t,W/2,H/2,60,'#ffffff'));$('newText').value=''};
+document.querySelectorAll('[data-shape]').forEach(b=>b.onclick=()=>add(shape(b.dataset.shape,W/2,H/2,pick(['#e9c46a','#f4a261','#e76f51','#2a9d8f']))));
+$('file').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{const im=new Image();im.onload=()=>{const w=300;add({type:'img',img:im,x:W/2,y:H/2,w,h:w*im.height/im.width,s:1})};im.src=rd.result};
+  rd.readAsDataURL(f);e.target.value='';
+};
+$('rnd').onclick=()=>{
+  const cols=['#e9c46a','#f4a261','#e76f51','#2a9d8f','#ffffff','#8338ec','#ff006e'];
+  bg=pick(['#264653','#14213d','#10002b','#0b132b','#2b2d42']);$('bg').value=bg;
+  objs=[];for(let i=0;i<8;i++)objs.push(shape(pick(['rect','circle','star']),R(50,550),R(50,800),pick(cols),R(.5,2)));
+  sel=null;showProps();draw();
+};
+$('bg').oninput=e=>{bg=e.target.value;draw()};
+
+/* ---- downloaden en printen ---- */
+$('dl').onclick=()=>{
+  render(false);
+  c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mijn-poster.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);draw()});
+};
+$('print').onclick=()=>{sel=null;showProps();draw();window.print()};
+
+/* ---- sjablonen ---- */
+const templates=[
+ {name:'Schoolfeest',bg:'#6a00f4',objs:()=>[shape('circle',470,180,'#f15bb5',2.2),shape('circle',120,420,'#fee440',1.3),shape('star',430,560,'#00f5d4',1.4),
+   text('SCHOOL',W/2,230,110,'#ffffff',F.s),text('FEEST',W/2,340,110,'#fee440',F.s),text('Vrijdag · 20:00 uur',W/2,700,40,'#ffffff'),text('Aula · Entree €5',W/2,755,30,'#ffffff')]},
+ {name:'Uitverkoop',bg:'#d90429',objs:()=>[shape('rect',W/2,425,'#ffffff',2.6),text('SALE',W/2,300,150,'#d90429',F.s),text('-50%',W/2,470,150,'#2b2d42',F.s),text('Alles moet weg!',W/2,700,48,'#ffffff'),text('Alleen deze week',W/2,760,30,'#ffffff')]},
+ {name:'Concert',bg:'#0b132b',objs:()=>[shape('circle',W/2,330,'#5bc0be',3),shape('star',W/2,330,'#fca311',1.6),text('LIVE',W/2,640,120,'#ffffff',F.s),text('IN CONCERT',W/2,730,50,'#5bc0be'),text('Zaterdag 21:00 · Poppodium',W/2,790,28,'#ffffff')]},
+ {name:'Les / Workshop',bg:'#fdf0d5',objs:()=>[shape('rect',W/2,140,'#003049',4.2),text('WORKSHOP',W/2,140,80,'#fdf0d5',F.s),shape('circle',W/2,450,'#c1121f',1.6),text('Leer programmeren',W/2,690,50,'#003049',F.k),text('Lokaal 2.14 · 15:30',W/2,750,30,'#003049')]}
+];
+function startEditor(b,list){bg=b;objs=list;sel=null;$('bg').value=bg;$('start').classList.add('hidden');$('editor').classList.remove('hidden');showProps();draw()}
+templates.forEach(t=>{
+  const d=document.createElement('div');d.className='tpl';
+  const cv=document.createElement('canvas');cv.width=150;cv.height=212;
+  d.append(cv);const s=document.createElement('span');s.textContent=t.name;d.append(s);
+  d.onclick=()=>startEditor(t.bg,t.objs());
+  $('tpls').append(d);
+  /* voorbeeld tekenen */
+  const sb=bg,so=objs;bg=t.bg;objs=t.objs();
+  ctx.save();render(false);cv.getContext('2d').drawImage(c,0,0,150,212);ctx.restore();
+  bg=sb;objs=so;
+});
+$('newBtn').onclick=()=>startEditor($('startColor').value,[]);
+$('back').onclick=()=>{$('editor').classList.add('hidden');$('start').classList.remove('hidden')};
+</script>
+</body>
+</html>
